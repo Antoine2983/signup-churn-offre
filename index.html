@@ -111,9 +111,9 @@ footer a:hover{color:var(--c3)}footer a:focus-visible{outline:2px solid var(--c2
   if (!champ.value.trim() || !champ.checkValidity()) { dire('Vérifie ton adresse, il manque quelque chose.', 'err'); champ.setAttribute('aria-invalid', 'true'); champ.focus(); return; }
   const bouton = form.querySelector('button');
   {
-   bouton.disabled = true;
+   bouton.disabled = true; dire('Je note ton adresse…'); vers(1.2);
    try { const r = await fetch(ENVOI, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) }); if (!r.ok) throw 0; }
-   catch { dire('Ton inscription n’est pas passée. Réessaie dans un instant.', 'err'); bouton.disabled = false; return; }
+   catch { dire('Ton inscription n’est pas passée. Réessaie dans un instant.', 'err'); vers(2.4); bouton.disabled = false; return; }
    bouton.disabled = false;
   }
   branche = true; vers(0); form.reset();
